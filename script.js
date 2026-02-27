@@ -2,15 +2,38 @@
 const music = document.getElementById("bg-music");
 const btn = document.getElementById("music-btn");
 
+const playlist = [
+    "F1 PROYECTO DIPLOMADO.mp3",
+    "F2 PROYECTO SOUND.mp3"
+];
+let currentTrackIndex = 0;
+
+// Set initial track if not set, removing loop so ended event fires
+if (music) {
+    music.removeAttribute("loop");
+    if (!music.src || music.src === "" || music.src === window.location.href) {
+        music.src = playlist[currentTrackIndex];
+    }
+}
+
 // Define the function that runs when button is clicked
 function toggleMusic() {
     if (music.paused) {
-        music.play();
+        music.play().catch(error => console.warn("Audio play blocked:", error));
         btn.innerHTML = "⏸";
     } else {
         music.pause();
         btn.innerHTML = "🎵";
     }
+}
+
+// Play next track when current one ends
+if (music) {
+    music.addEventListener("ended", () => {
+        currentTrackIndex = (currentTrackIndex + 1) % playlist.length;
+        music.src = playlist[currentTrackIndex];
+        music.play().catch(error => console.warn("Audio play blocked:", error));
+    });
 }
 
 // Single Page Application (SPA) Router 
@@ -78,7 +101,6 @@ async function navigateTo(url, pushState = true) {
         window.location.href = url;
     }
 }
-HEAD
 // URL directa de tu archivo en GitHub
 const URL_SONIDO = "https://raw.githubusercontent.com/GaboMcGameDev/Proyecto-Diplomado/main/CLICK%20PAGINA%20WEB.mp3";
 
@@ -98,12 +120,5 @@ document.addEventListener("DOMContentLoaded", () => {
                 console.warn("Reproducción bloqueada: Haz clic en cualquier parte de la página primero.");
             });
         });
-
-document.querySelectorAll('button').forEach(boton => {
-    boton.addEventListener('click', () => {
-        const sonido = document.getElementById('audio-click');
-        sonido.currentTime = 0;
-        sonido.play();
- 5c65e641a2918cba96f20c72b07e4830bea01b36
     });
 });
